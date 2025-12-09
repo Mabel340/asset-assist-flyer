@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Assist Programme - Application Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f0f0f0;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        
+        .flyer {
+            width: 210mm;
+            background: white;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .flyer {
+                width: 210mm;
+                box-shadow: none;
+                margin: 0;
+            }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #15cdd9 0%, #3bb44a 100%);
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .header img {
+            max-width: 150px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header .subtitle {
+            color: white;
+            font-size: 1.1em;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .banner {
+            background: #3bb44a;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-size: 1em;
+            font-weight: bold;
+        }
+        
+        .content {
+            padding: 20px 30px;
+            margin-bottom: 50px; /* space for footer */
+        }
+        
+        .intro-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #15cdd9;
+        }
+        
+        .intro-section h2 {
+            color: #15cdd9;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .intro-section p {
+            color: #333;
+            line-height: 1.5;
+            font-size: 0.9em;
+        }
+        
+        .services-section {
+            margin: 15px 0;
+        }
+        
+        .services-section h3 {
+            color: #15cdd9;
+            font-size: 1.3em;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .service-card {
+            background: white;
+            border: 2px solid #15cdd9;
+            border-radius: 8px;
+            padding: 12px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(21,205,217,0.2);
+        }
+        
+        .service-card h4 {
+            color: #15cdd9;
+            font-size: 1em;
+            margin-bottom: 8px;
+        }
+        
+        .service-card p {
+            color: #555;
+            line-height: 1.4;
+            font-size: 0.85em;
+        }
+        
+        .pricing-section {
+            background: linear-gradient(135deg, #15cdd9 0%, #3bb44a 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .pricing-section h3 {
+            font-size: 1.3em;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .pricing-card {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .pricing-card .fee-type {
+            font-size: 0.95em;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .pricing-card .fee-amount {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        .pricing-card .fee-note {
+            font-size: 0.8em;
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+        
+        .cta-section {
+            background: #15cdd9;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .cta-section h3 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+        
+        .cta-section p {
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info {
+            background: white;
+            color: #15cdd9;
+            padding: 12px 18px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 5px;
+            font-size: 0.95em;
+            font-weight: bold;
+        }
+        
+        .deadline {
+            background: #15cdd9;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 15px;
+            border-radius: 8px;
+            animation: blink 2s ease-in-out infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .footer {
+            background: #3bb44a;
+            color: white;
+            padding: 5px;
+            text-align: left;
+            width: 100%;
+            border-top: 5px solid #15cdd9;
+            position: relative; /* no longer absolute */
+            margin-top: 5px;
+        }
+        
+        .footer p {
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+
+        .footer i {
+            margin-right: 8px;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .header .subtitle {
+                font-size: 1em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+
+            .services-grid, .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+    <div class="flyer">
+        <div class="header">
+            <img src="image.png" alt="OBPI-Incubator Logo">
+            <h1>We Can Help You!</h1>
+            <div class="subtitle">Asset Assist Programme Application Support</div>
+        </div>
+        
+        <div class="banner">
+            OBPI-Incubator (NPC) - Your Partner in Business Growth
+        </div>
+        
+        <div class="content">
+            <div class="intro-section">
+                <h2>🎯 Don't Miss This Opportunity!</h2>
+                <p>
+                    The Department of Small Business Development (DSBD) is offering grants up to <strong>R250,000</strong> 
+                    for machinery, equipment, working capital, and raw materials through the Asset Assist Programme. 
+                    <strong>OBPI-Incubator is here to help you secure this funding!</strong>
+                </p>
+            </div>
+            
+            <div class="services-section">
+                <h3>📋 How We Support You</h3>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h4>✓ Application Completion</h4>
+                        <p>We handle the entire application process, filling out all necessary information accurately and professionally.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <h4>✓ Financial Projections</h4>
+                        <p>Expert generation of comprehensive financial projections required for your funding application.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <h4>✓ Document Preparation</h4>
+                        <p>Assistance with gathering, organizing, and preparing all required documentation for submission.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <h4>✓ Application Submission</h4>
+                        <p>We ensure your completed application is submitted correctly and on time.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <h4>✓ Ongoing Support</h4>
+                        <p>Close collaboration throughout the entire process with timely responses to any queries.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <h4>✓ Gap Analysis</h4>
+                        <p>We identify and address any gaps that need to be filled for a successful application.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pricing-section">
+                <h3>💰 Our Service Fees</h3>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="fee-type">Financial Projections</div>
+                        <div class="fee-amount">R1,000</div>
+                        <div class="fee-note">Immediate payment required</div>
+                    </div>
+                    
+                    <div class="pricing-card">
+                        <div class="fee-type">Success Fee (Grant)</div>
+                        <div class="fee-amount">4%</div>
+                        <div class="fee-note">Only if you secure grant funding</div>
+                    </div>
+                    
+                    <div class="pricing-card">
+                        <div class="fee-type">Additional Services</div>
+                        <div class="fee-amount">SMME Friendly</div>
+                        <div class="fee-note">Compliance & documents quoted separately</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="intro-section">
+                <h2>📄 Missing Documents or Compliance?</h2>
+                <p>
+                    <strong>No problem!</strong> Don't have your tax clearance, CIPC documents, or other compliance requirements? 
+                    We can help with that too! We offer <strong>SMME-friendly pricing</strong> for all additional services including:
+                </p>
+                <p style="margin-top: 15px;">
+                    ✓ Tax Clearance Certificates<br>
+                    ✓ CIPC Annual Returns & Registrations<br>
+                    ✓ Share Certificates<br>
+                    ✓ BBE Certificates<br>
+                    ✓ Business Plans & Documentation<br>
+                    ✓ And more...
+                </p>
+                <p style="margin-top: 15px; font-weight: bold; color: #15cdd9;">
+                    All additional services are quoted separately at affordable rates designed for small businesses!
+                </p>
+            </div>
+            
+            <div class="cta-section">
+                <h3>🚀 Ready to Get Started?</h3>
+                <p>Let us handle the complexity while you focus on growing your business!</p>
+                <div class="contact-info">
+                    📧 Contact OBPI-Incubator Today
+                </div>
+                <div class="contact-info">
+                    📞 Registration: 2022/363846/08
+                </div>
+            </div>
+            
+            <div class="deadline">
+                ⏰ APPLICATION DEADLINE: 09 JANUARY 2026 AT 23H59
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>OBPI-Incubator (NPC)</strong></p>
+            <p><i class="fas fa-phone"></i> 0725702403 | <i class="fab fa-whatsapp"></i> +27 66 184 8429</p>
+            <p><i class="fas fa-map-marker-alt"></i> Stand 43 Bodirelo Estate, Mogwase, 0314</p>
+            <p><i class="fas fa-envelope"></i> admin@obpi-incubator.co.za</p>
+            <p><i class="fas fa-globe"></i> www.obpi-incubator.co.za</p>
+            <p>Your Trusted Partner in Business Development & Funding Applications</p>
+        </div>
+    </div>
+</body>
+</html>
